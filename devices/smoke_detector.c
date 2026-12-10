@@ -75,6 +75,4 @@ static void SmokeDetector_ISR(void *context){
     }
 
     detector->event_pending = true;
-
-    GPIO_ClearInterrupt(detector->gpio_pin);
 }

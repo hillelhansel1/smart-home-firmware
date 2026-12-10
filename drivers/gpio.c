@@ -1,5 +1,5 @@
 #include "gpio.h"
-#define GPIO_COUNT 32
+#define GPIO_COUNT 47
 
 static GPIO_InterruptHandler interrupt_handlers[GPIO_COUNT];
 static void *interrupt_contexts[GPIO_COUNT];
@@ -110,6 +110,7 @@ bool GPIO_SimulateInput(int pin, GPIO_State state){
         gpio_registers.interrupt_status |= mask;
 
         if(interrupt_handlers[pin] != NULL){
+            GPIO_ClearInterrupt(pin);
             interrupt_handlers[pin](interrupt_contexts[pin]);
         }
     }
