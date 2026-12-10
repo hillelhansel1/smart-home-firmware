@@ -17,7 +17,9 @@ bool MotionDetector_Init(MotionDetector *detector, int gpio_pin);
 
 MotionState MotionDetector_Read(MotionDetector *detector);
 
+#ifdef HOST_TEST
 bool MotionDetector_Set(MotionDetector *detector, MotionState state);
+#endif
 
 bool MotionDetector_HasEvent(const MotionDetector *detector);
 

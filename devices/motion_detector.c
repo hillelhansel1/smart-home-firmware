@@ -39,6 +39,8 @@ MotionState MotionDetector_Read(MotionDetector *detector){
     return MOTION_NOT_DETECTED;
 }
 
+#ifdef HOST_TEST
+
 bool MotionDetector_Set(MotionDetector *detector, MotionState state){
     if(detector == NULL || (state != MOTION_DETECTED && state != MOTION_NOT_DETECTED)){
         return false;
@@ -50,6 +52,7 @@ bool MotionDetector_Set(MotionDetector *detector, MotionState state){
         
     return GPIO_SimulateInput(detector->gpio_pin, GPIO_LOW);
 }
+#endif
 
 bool MotionDetector_HasEvent(const MotionDetector *detector){
     if(detector == NULL){

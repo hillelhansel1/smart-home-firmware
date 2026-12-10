@@ -1,0 +1,74 @@
+{
+    "version": 1,
+    "author": "Hillel Hansel",
+    "editor": "wokwi",
+    "parts": [
+        {
+            "type": "board-st-nucleo-c031c6",
+            "id": "nucleo",
+            "top": 0,
+            "left": 0,
+            "attrs": {}
+        },
+        {
+            "type": "wokwi-slide-switch",
+            "id": "motion",
+            "top": 20,
+            "left": -200,
+            "attrs": { "bounce": "0" }
+        },
+        {
+            "type": "wokwi-slide-switch",
+            "id": "smoke",
+            "top": 140,
+            "left": -200,
+            "attrs": { "bounce": "0" }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "light",
+            "top": 20,
+            "left": 240,
+            "attrs": { "color": "yellow" }
+        },
+        {
+            "type": "wokwi-led",
+            "id": "sprinkler",
+            "top": 140,
+            "left": 240,
+            "attrs": { "color": "red" }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r1",
+            "top": 80,
+            "left": 200,
+            "attrs": { "value": "220" }
+        },
+        {
+            "type": "wokwi-resistor",
+            "id": "r2",
+            "top": 200,
+            "left": 200,
+            "attrs": { "value": "220" }
+        }
+    ],
+    "connections": [
+        ["motion:1", "nucleo:GND.2", "black", []],
+        ["motion:2", "nucleo:PA1", "green", []],
+        ["motion:3", "nucleo:3V3", "red", []],
+
+        ["smoke:1", "nucleo:GND.2", "black", []],
+        ["smoke:2", "nucleo:PA2", "blue", []],
+        ["smoke:3", "nucleo:3V3", "red", []],
+
+        ["nucleo:PB1", "r1:1", "green", []],
+        ["r1:2", "light:A", "green", []],
+        ["light:C", "nucleo:GND.2", "black", []],
+
+        ["nucleo:PB2", "r2:1", "blue", []],
+        ["r2:2", "sprinkler:A", "blue", []],
+        ["sprinkler:C", "nucleo:GND.2", "black", []]
+    ],
+    "dependencies": {}
+}

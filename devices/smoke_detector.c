@@ -37,6 +37,7 @@ SmokeState SmokeDetector_Read(SmokeDetector *detector){
     }
     return SMOKE_NOT_DETECTED;
 }
+#ifdef HOST_TEST
 
 bool SmokeDetector_Set(SmokeDetector *detector, SmokeState state){
     if(detector == NULL || (state != SMOKE_DETECTED && state != SMOKE_NOT_DETECTED)){
@@ -49,6 +50,8 @@ bool SmokeDetector_Set(SmokeDetector *detector, SmokeState state){
         
     return GPIO_SimulateInput(detector->gpio_pin, GPIO_LOW);
 }
+
+#endif
 
 bool SmokeDetector_HasEvent(const SmokeDetector *detector){
     if(detector == NULL){

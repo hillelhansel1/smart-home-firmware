@@ -17,7 +17,9 @@ bool SmokeDetector_Init(SmokeDetector *detector, int gpio_pin);
 
 SmokeState SmokeDetector_Read(SmokeDetector *detector);
 
+#ifdef HOST_TEST
 bool SmokeDetector_Set(SmokeDetector *detector, SmokeState state);
+#endif
 
 bool SmokeDetector_HasEvent(const SmokeDetector *detector);
 

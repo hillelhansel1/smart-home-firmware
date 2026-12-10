@@ -32,6 +32,12 @@ bool GPIO_SimulateInput(int pin, GPIO_State state);
 
 bool GPIO_EnableInterrupt(int pin);
 
+bool GPIO_IsInterruptPending(int pin);
+
+#ifdef HOST_TEST
+bool GPIO_ClearInterrupt(int pin);
+
 bool GPIO_RegisterInterruptHandler(int pin, GPIO_InterruptHandler handler, void *context);
+#endif
 
 #endif

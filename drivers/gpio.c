@@ -1,5 +1,5 @@
 #include "gpio.h"
-#define GPIO_COUNT 47
+#define GPIO_COUNT 32
 
 static GPIO_InterruptHandler interrupt_handlers[GPIO_COUNT];
 static void *interrupt_contexts[GPIO_COUNT];
